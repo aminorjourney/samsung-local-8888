@@ -23,6 +23,26 @@ nmap -p 8888 <appliance-ip>
 
 ---
 
+## Firewall your appliance
+
+Once you have a working bearer token, you can **completely block the appliance from the internet**. The local API continues to work with no cloud dependency whatsoever.
+
+The token does not expire, does not phone home to renew, and does not require Samsung's servers to validate. Block the appliance at your router or firewall — the bridge talks to it directly on your LAN.
+
+```
+Appliance → (firewalled, no internet) ← Bridge (Yoda/local server)
+                                              ↓
+                                          Mosquitto
+                                              ↓
+                                      Home Assistant
+```
+
+Samsung's app and SmartThings will show the appliance as offline. That's fine — you don't need them anymore.
+
+> ⚠️ **Important:** Firewalling your appliance will remove it from Samsung's cloud entirely. The Samsung SmartThings app, Samsung Home app, and any Samsung-connected services will no longer be able to reach it. This is intentional — but make sure you're comfortable losing access to those official apps before proceeding. There is no middle ground: the appliance either reaches Samsung's cloud or it doesn't.
+
+---
+
 ## Getting the bearer token
 
 The appliance uses a callback-based token mechanism. You need `cert.pem` from [brayStorm/samsung-appliance-token](https://github.com/brayStorm/samsung-appliance-token).
