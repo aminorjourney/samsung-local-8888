@@ -30,7 +30,7 @@ Once you have a working bearer token, you can **completely block the appliance f
 The token does not expire, does not phone home to renew, and does not require Samsung's servers to validate. Block the appliance at your router or firewall — the bridge talks to it directly on your LAN.
 
 ```
-Appliance → (firewalled, no internet) ← Bridge (Yoda/local server)
+Appliance → (firewalled, no internet) ← Bridge (Docker container)
                                               ↓
                                           Mosquitto
                                               ↓

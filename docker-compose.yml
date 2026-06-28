@@ -7,5 +7,8 @@ services:
     env_file:
       - .env
     volumes:
-      - /mnt/user/appdata/samsung-local-8888:/config:ro
+      # Mount the directory containing your samsung cert.pem
+      # Unraid example: /mnt/user/appdata/samsung-local-8888:/config:ro
+      # Linux example:  /opt/samsung-local-8888:/config:ro
+      - /path/to/your/appdata:/config:ro
     network_mode: host
