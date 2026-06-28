@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  samsung-local-8888:
+    build: .
+    container_name: samsung-local-8888
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /mnt/user/appdata/samsung-local-8888:/config:ro
+    network_mode: host
